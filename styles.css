@@ -1,0 +1,191 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Playfair+Display:wght@700&display=swap');
+
+:root {
+    --primary-gold: #D4AF37;
+    --accent-red: #E31E24;
+    --dark-blue: #1A1A1A;
+    --white: #FFFFFF;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.banner {
+    position: relative;
+    width: 1080px;
+    height: 1080px;
+    background-color: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Background Layers */
+.background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.bg-image {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.85) contrast(1.1);
+}
+
+.overlay-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.7) 100%);
+    z-index: 2;
+}
+
+/* Compositional Elements */
+.foreground-elements {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.travel-props {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    width: 300px;
+    height: 200px;
+    background: url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&q=80&w=400') center/cover;
+    border-radius: 15px;
+    border: 3px solid var(--white);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    transform: rotate(-5deg);
+}
+
+/* Content */
+.header {
+    position: relative;
+    z-index: 10;
+    width: 90%;
+    margin-top: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    color: var(--white);
+    font-weight: 800;
+    font-size: 24px;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--primary-gold);
+}
+
+.main-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    width: 90%;
+    margin-bottom: 60px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    color: var(--white);
+    margin-bottom: 20px;
+    text-shadow: 2px 4px 10px rgba(0,0,0,0.8);
+    line-height: 1.1;
+}
+
+.price-tag {
+    background: var(--accent-red);
+    color: var(--white);
+    display: inline-block;
+    padding: 15px 40px;
+    font-size: 32px;
+    font-weight: 800;
+    border-radius: 50px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(227, 30, 36, 0.4);
+}
+
+.features {
+    color: var(--white);
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 40px;
+    text-shadow: 1px 2px 5px rgba(0,0,0,0.5);
+}
+
+.cta-button {
+    background: var(--primary-gold);
+    color: #000;
+    padding: 20px 60px;
+    font-size: 24px;
+    font-weight: 800;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+    transition: all 0.3s ease;
+}
+
+/* Specific Assets Styling */
+.moscow-city {
+    position: absolute;
+    top: 100px;
+    right: -100px;
+    width: 600px;
+    height: 400px;
+    opacity: 0.6;
+    object-fit: contain;
+    mask-image: linear-gradient(to bottom, black 40%, transparent 90%), linear-gradient(to left, black 40%, transparent 90%);
+    filter: sepia(0.2) brightness(1.2);
+}
+
+.river-boat {
+    position: absolute;
+    bottom: 25%;
+    left: 5%;
+    width: 450px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 4px solid var(--white);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    transform: rotate(2deg);
+    z-index: 4;
+}
+
+.tourists {
+    position: absolute;
+    bottom: -20px;
+    right: -80px;
+    width: 750px;
+    height: auto;
+    filter: drop-shadow(0 15px 30px rgba(0,0,0,0.6));
+    z-index: 5;
+}
